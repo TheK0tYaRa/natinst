@@ -1,0 +1,36 @@
+# Copyright 1999-2023 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+# This ebuild was generated with ../update-ebuilds.sh
+
+EAPI=8
+
+inherit rpm-extended
+
+DESCRIPTION="Intel® Deep Learning Essentials"
+HOMEPAGE="https://yum.repos.intel.com/oneapi/"
+SRC_URI="https://yum.repos.intel.com/oneapi/intel-deep-learning-essentials-2025.2.1-21.x86_64.rpm"
+
+LICENSE="all-rights-reserved"
+SLOT="0"
+KEYWORDS="~amd64"
+
+RESTRICT="bindist mirror"
+
+RDEPEND="
+>=intel-oneapi/intel_deep_learning_essentials_env_20252-2025.2.1-r21
+>=intel-oneapi/intel_deep_learning_essentials_getting_started_20252-2025.2.1-r21
+>=intel-oneapi/intel_oneapi_ccl_devel-2021.16.1
+>=intel-oneapi/intel_oneapi_common_licensing-2025.2.0
+>=intel-oneapi/intel_oneapi_common_oneapi_vars-2025.2.0
+>=intel-oneapi/intel_oneapi_common_vars-2025.2.0
+>=intel-oneapi/intel_oneapi_compiler_dpcpp_cpp-2025.2.1
+>=intel-oneapi/intel_oneapi_dev_utilities-2025.2.1
+>=intel-oneapi/intel_oneapi_dnnl_devel-2025.2.0
+>=intel-oneapi/intel_oneapi_mkl_devel-2025.2.0
+>=intel-oneapi/intel_oneapi_tlt-2025.2.0
+>=intel-oneapi/intel_pti_dev-0.13.1
+app-alternatives/sh
+app-arch/rpm
+intel-oneapi/intel_oneapi_libdpstd_devel_20229
+"

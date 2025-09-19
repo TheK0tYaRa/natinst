@@ -1,0 +1,27 @@
+# Copyright 1999-2023 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+# This ebuild was generated with ../update-ebuilds.sh
+
+EAPI=8
+
+inherit rpm-extended
+
+DESCRIPTION="Intel® Profiling Tools Interface"
+HOMEPAGE="https://yum.repos.intel.com/oneapi/"
+SRC_URI="https://yum.repos.intel.com/oneapi/intel-pti-dev-0.10-0.10.1-10.x86_64.rpm"
+
+LICENSE="all-rights-reserved"
+SLOT="0"
+KEYWORDS="~amd64"
+
+RESTRICT="bindist mirror"
+
+RDEPEND="
+>=intel-oneapi/intel_oneapi_common_vars-2025.0.0
+>=intel-oneapi/intel_pti_010-0.10.1-r10
+app-alternatives/sh
+app-arch/rpm
+intel-oneapi/intel_oneapi_common_licensing_20250
+intel-oneapi/intel_oneapi_common_oneapi_vars_20250
+"

@@ -1,0 +1,30 @@
+# Copyright 1999-2023 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+# This ebuild was generated with ../update-ebuilds.sh
+
+EAPI=8
+
+inherit rpm-extended
+
+DESCRIPTION="Intel® oneAPI Data Analytics Library Development Package"
+HOMEPAGE="https://yum.repos.intel.com/oneapi/"
+SRC_URI="https://yum.repos.intel.com/oneapi/intel-oneapi-dal-devel-2025.6-2025.6.0-114.x86_64.rpm"
+
+LICENSE="all-rights-reserved"
+SLOT="0"
+KEYWORDS="~amd64"
+
+RESTRICT="bindist mirror"
+
+RDEPEND="
+>=intel-oneapi/intel_oneapi_common_vars-2025.2.0
+>=intel-oneapi/intel_oneapi_dal_20256-2025.6.0-r114
+>=intel-oneapi/intel_oneapi_dal_common_devel_20256-2025.6.0-r114
+app-alternatives/sh
+app-arch/rpm
+intel-oneapi/intel_oneapi_common_licensing_20252
+intel-oneapi/intel_oneapi_common_oneapi_vars_20252
+intel-oneapi/intel_oneapi_mkl_devel_20252
+intel-oneapi/intel_oneapi_tbb_devel_20222
+"

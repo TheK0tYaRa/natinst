@@ -8,6 +8,30 @@
 # - dev-util/pkgcheck
 # - dev-util/pkgdev
 
+# Initialize filter variables
+filter_pkg=""
+filter_ver=""
+
+# Parse command line arguments
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -p|--package)
+            filter_pkg="$2"
+            shift
+            shift
+            ;;
+        -v|--version)
+            filter_ver="$2"
+            shift
+            shift
+            ;;
+        *)
+            echo "Unknown option: $1"
+            exit 1
+            ;;
+    esac
+done
+
 if ! command -v rpm &> /dev/null; then
     echo "Please install app-arch/rpm"
     exit
@@ -28,6 +52,19 @@ wget -nc "https://${rpm_location}${primary_with_hash}"
 primary_filename="$(basename ${primary_with_hash//.gz})"
 gunzip "${primary_filename}.gz"
 list_rpms=$(cat "${primary_filename}" | sed -n -e 's/^.*location href="//p' | sed -n -e 's/"\/>//p')
+
+# Apply filters to RPM list
+filtered_rpms=""
+for rpm in ${list_rpms}; do
+    if [ -n "${filter_pkg}" ] && [[ "${rpm}" != *"${filter_pkg}"* ]]; then
+        continue
+    fi
+    if [ -n "${filter_ver}" ] && [[ "${rpm}" != *"${filter_ver}"* ]]; then
+        continue
+    fi
+    filtered_rpms+="${rpm} "
+done
+list_rpms=${filtered_rpms}
 
 for rpm in ${list_rpms}; do
 	wget -nc "https://${rpm_location}${rpm}"
